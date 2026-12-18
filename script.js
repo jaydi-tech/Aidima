@@ -1,20 +1,3 @@
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-toggle.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', String(open));
-});
-nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  toggle.setAttribute('aria-expanded', 'false');
-}));
-const form = document.querySelector('.contact-form');
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  const subject = encodeURIComponent('Сообщение с сайта Aidima — ' + data.get('name'));
-  const body = encodeURIComponent('Имя: ' + data.get('name') + '\\nEmail: ' + data.get('email') + '\\n\\n' + data.get('message'));
-  document.querySelector('.form-status').textContent = 'Открываем почтовое приложение…';
-  window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
-});
+const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
+const filters=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('#articles-list article')],search=document.querySelector('#search'),empty=document.querySelector('#empty');let category='all';function applyFilters(){let count=0;const q=search.value.trim().toLocaleLowerCase('ru');cards.forEach(card=>{const show=(category==='all'||card.dataset.category===category)&&card.textContent.toLocaleLowerCase('ru').includes(q);card.hidden=!show;if(show)count++;});empty.hidden=count!==0;}filters.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===b));applyFilters();}));search.addEventListener('input',applyFilters);
+document.querySelector('#contact-form').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;document.querySelector('#status').textContent='Спасибо! Форма пока работает в демонстрационном режиме: сообщение не отправлено. Для приёма обращений необходимо подключить защищённый серверный сервис.';});
